@@ -2,6 +2,13 @@
 
 > **Attribution & Provenance (Hard Rule #0):** This research bundle investigates, formalizes, and stress-tests the *"Setspace extension of the Standard Model"* schematic created by **`@WhatMatMeans`** ($n = 2N_{\mathrm{CS}}$, $x_\mu = (n_\mu, d_\mu)$, $\mu = n_\mu + d_\mu - 1$, ancillary $2^d$ Hilbert-space register). Every script, Lean proof, circuit, and report in this bundle credits **`@WhatMatMeans`** as the originator of the Setspace framework.
 
+### Originating Schematic (`@WhatMatMeans`)
+
+<p align="center">
+  <img src="docs/assets/setspace_standard_model_extension.jpg" alt="Setspace extension of the Standard Model schematic by @WhatMatMeans" width="680">
+</p>
+<p align="center"><em>Original "Setspace extension of the Standard Model" schematic by <code>@WhatMatMeans</code> that initiated this audit.</em></p>
+
 ---
 
 ## Register A — Plain-English Executive Summary
@@ -37,6 +44,6 @@ We subjected the Setspace schematic to a three-phase epistemic audit (prior-art 
 | `qpu/` | `p3_3a_qpu_heron_leakage_stress.py`, `p3_3a_hardware_submission_pack.py`, `p3_3a_heron_routed_M3.qasm`, `p3_3a_results.json`, `p3_3a_summary.md`, `p2_2a_*` | `python3 qpu/p3_3a_hardware_submission_pack.py` (`submit_to_cloud=False`) |
 | `schwinger/` | `p2_2b_mps_nf2_isovector_scaling.py`, `p3_1_bosonization_and_continuum.py`, `p3_1_results.json`, `p3_1_summary.md`, `p2_2b_*.json` | `python3 schwinger/p3_1_bosonization_and_continuum.py` |
 | `falsifications/` | `p2_1a_nonmarkovian_tape_schwinger.py`, `p2_1b_nonunital_feedback_schwinger.py`, `p2_1c_intensive_horizon_audit.py` | `python3 falsifications/p2_1c_intensive_horizon_audit.py` |
-| `docs/` | Full Wave 0–3 + Phase 2–3 research hub, Two-Register brief (`P2_4A`), and audited technical reports | Complete reproducible audit trail crediting `@WhatMatMeans` |
+| `docs/` | Full Wave 0–3 + Phase 2–3 research hub, Two-Register brief (`P2_4A`), audited technical reports, and originating schematic (`docs/assets/setspace_standard_model_extension.jpg`) | Complete reproducible audit trail crediting `@WhatMatMeans` |
 
 *Note: All scripts run locally (`frontier_calls == 0`) with zero external cloud or QPU spend.*
