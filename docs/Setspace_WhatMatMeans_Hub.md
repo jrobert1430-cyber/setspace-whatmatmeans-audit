@@ -89,3 +89,19 @@ Completed `2026-12-11` (`frontier_calls == 0` for all numerics, zero paid cloud/
   - Executed `7` circuits $\times$ `4,096` shots = `28,672` shots on real 156-qubit `ibm_fez` (Job ID `dcea25l97ukc738s8ig0`, `14.82s`, **\$0** Open Plan). Measured asymmetric readout `P(0|1)=1.83%` vs `P(1|0)=1.09%`. `hub_setspace` clears Gate 0D across `M=1..3` (`73.2σ -> 30.2σ -> 18.8σ` M3 `a_any`; `15.7σ` `a_last` at `M=3`), `hub_null_c1_M3` collapses to `+0.46σ` (`NULL PASS`), and `hub_setspace_M3` (`100` CZs) beats `linear_setspace_M3` (`136` CZs) by **`3.31×` contrast / `3.21×` SNR** (`18.8σ` vs `5.85σ`).
 - **Track 4 — Standalone Outward Repo Bundle (`setspace-whatmatmeans-bundle/`):**
   - Published publicly to https://github.com/jrobert1430-cyber/setspace-whatmatmeans-audit (Two-Register `README.md`, verified Lean 4.36 proof + audit, QPU stress + real `ibm_fez` hardware data, $N_f=2$ Schwinger MPS/continuum/bosonization suite, falsifications, and Phase 1–3 docs, crediting **`@WhatMatMeans`** throughout).
+
+---
+
+## Phase 4 Ledger (Hardware Mitigation Prep, Adiabatic Continuum Sweep, Preprint/Figures & H2-1 Pitch)
+
+Executed `2026-12-11` (`frontier_calls == 0` for all numerics, zero paid cloud/QPU spend, zero secrets stored):
+
+- **Track 4.1 — Real IBM Heron Depth & Mitigation Sweep (`M = 3, 4, 5`) (`qpu/run_ibm_heron_phase4_sweep.py`):**
+  - Built & dry-run verified (`DRY-RUN PASS`): parses `M=3, 4, 5` (`102, 135, 168` CZs) + `null_c1_M4` (`156` CZs), enumerates all isomorphic 7-qubit degree-3 hubs (`64` hubs on 37q heavy-hex mock, selecting `1.72×` lower CZ error), pins `initial_layout` from live `backend.target`, and configures `XY4` DD + Pauli gate twirling + unmitigated A/B control (`32,768` shots, `~30–45s` Open Plan **\$0**). Ready for live runtime `IBM_QUANTUM_TOKEN` + `IBM_QUANTUM_INSTANCE`.
+- **Track 4.2 — $N_f=2$ Schwinger Adiabatic Continuum Sweep & PBC Chiral Gap ([[P4_2_Nf2_Adiabatic_Continuum_and_Chiral_Gap]]):**
+  - **4.2A ($L_{\mathrm{phys}} = 4, 6$, $T_{\mathrm{cycle}} = 8.0$, $M = 1, 2$, $N \le 24$):** Heavy gapped sectors (`Nf=1 IS`, `Nf=2 IS`) return adiabatically ($|\Delta N_p| \le 0.09$), whereas light pion `Nf=2 IV` radiates real pairs ($\Delta N_p = +0.490 \to +0.735$, null `C0 = 0.000`) with `el/pair` dropping monotonically as $a \to 0$ (`0.7675 -> 0.4008 -> 0.2775` at `M=1`, Richardson **`0.2364`**; `0.6282 -> 0.4271 -> 0.3331` at `M=2`, Richardson **`0.3018`**).
+  - **4.2B (Exact Sparse PBC $m/g=0$ Gap, $D \le 4{,}900$):** Confirms textbook $N \bmod 4$ staggered Dirac-cone boundary condition (`N=4,8` periodic vs `N=6,10` anti-periodic) with $\Delta_{\mathrm{FS}} \ge 0.265 > 0$ on every finite ring (`W1A`/`P3-1C` ratchet kill reinforced).
+- **Track 4.3 — Publication Figures, 5-Page LaTeX/PDF Preprint & `@WhatMatMeans` Outreach Pack:**
+  - Generated & visually verified 3 colorblind-safe vector figures (`fig1_ibm_fez_hardware`, `fig2_schwinger_continuum`, `fig3_lean_architecture_map` in `.svg`/`.pdf`/`.png`), compiled `paper/setspace_audit_preprint.pdf` (`5` pages, `363 KB`), and drafted `docs/P4_3_WhatMatMeans_Outreach_Pack.md`.
+- **Track 4.4 — Quantinuum H2-1 Azure Quantum Credits Proposal:**
+  - Drafted 1-page grant pitch (`docs/P4_4_Azure_Quantum_H2_1_Credits_Proposal.md`, `~1,810` HQCs for `M=1..6` zero-SWAP trapped-ion replication).

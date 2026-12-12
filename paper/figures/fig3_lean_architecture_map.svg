@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="390" viewBox="0 0 920 390">
+  <title>Figure 3: Lean 4.36 W1B Theorem Architecture &amp; Epistemic Firewall Map</title>
+  <style>
+    .title { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 11px; fill: #475569; }
+    .panel { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+    .axis { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #1E293B; }
+    .tick { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10px; fill: #475569; }
+    .annot { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10px; font-weight: 600; fill: #0F172A; }
+    .legend { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10px; fill: #1E293B; }
+    .box-title { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #0F172A; }
+    .box-body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9.8px; fill: #334155; }
+  </style>
+  <rect x="0" y="0" width="920" height="390" fill="#FFFFFF" />
+<text x="20" y="26" class="title">Figure 3. Machine-Checked Lean 4.36 W1B Architecture (57/57 Theorems) &amp; Falsification Firewall</text>
+<text x="20" y="43" class="subtitle">W1B_ZGradedDilation_v2.lean | 0 sorry, 42.9s build, std axioms [propext, Classical.choice, Quot.sound] | Crediting @WhatMatMeans</text>
+<rect x="220" y="62" width="480" height="74" rx="7" fill="#EFF6FF" stroke="#0072B2" stroke-width="1.8"/>
+<text x="232" y="82" class="box-title" style="fill:#0072B2;">Parent Definition W1B: Z-Graded Isometric Dilation (@WhatMatMeans)</text>
+<text x="232" y="99" class="box-body">&#8226; Core Conservation: Q_Set = mu - n - d + 1 = 0, ancillary register dim 2^d</text>
+<text x="232" y="114" class="box-body">&#8226; Axioms (G0, G1, G2): exact isometric embedding V^dag V = I &amp; grading conservation</text>
+<text x="232" y="129" class="box-body">&#8226; Verified in Lean 4.36: 15 core Phase-2 theorems + 42 Phase-3 theorems (57 / 57)</text>
+<line x1="460" y1="136" x2="155" y2="168" stroke="#334155" stroke-width="1.6"/>
+<polygon points="155,170 150,161 160,161" fill="#334155"/>
+<line x1="460" y1="136" x2="460" y2="168" stroke="#334155" stroke-width="1.6"/>
+<polygon points="460,170 455,161 465,161" fill="#334155"/>
+<line x1="460" y1="136" x2="765" y2="168" stroke="#334155" stroke-width="1.6"/>
+<polygon points="765,170 760,161 770,161" fill="#334155"/>
+<rect x="20" y="170" width="275" height="102" rx="7" fill="#ECFDF5" stroke="#009E73" stroke-width="1.8"/>
+<text x="32" y="190" class="box-title" style="fill:#009E73;">Cor 1: Page-Wootters Clock Invariant</text>
+<text x="32" y="207" class="box-body">&#8226; Exact c &lt;-&gt; a lock &amp; multi-cycle MCMR</text>
+<text x="32" y="222" class="box-body">&#8226; Null collapse when c &lt;-&gt; a lock broken</text>
+<text x="32" y="237" class="box-body">&#8226; Real ibm_fez (28,672 shots): 18.8 sigma M3</text>
+<text x="32" y="252" class="box-body">&#8226; Hub beats Linear 3.31x contrast / 3.21x SNR</text>
+<rect x="322" y="170" width="276" height="102" rx="7" fill="#FFF7ED" stroke="#D55E00" stroke-width="1.8"/>
+<text x="334" y="190" class="box-title" style="fill:#D55E00;">Cor 2: Boundary Crooks &amp; Petz</text>
+<text x="334" y="207" class="box-body">&#8226; Exact quantum-channel Crooks identity</text>
+<text x="334" y="222" class="box-body">&#8226; Mixed-state Petz recovery fidelity bound</text>
+<text x="334" y="237" class="box-body">&#8226; Unitality &amp; Sagawa-Ueda I_QC &lt;= d ln 2</text>
+<text x="334" y="252" class="box-body">&#8226; Zero extra bound beyond canonical thermo</text>
+<rect x="625" y="170" width="275" height="102" rx="7" fill="#FDF2F8" stroke="#CC79A7" stroke-width="1.8"/>
+<text x="637" y="190" class="box-title" style="fill:#CC79A7;">Cor 3: Regime B 2D DFS &amp; Bosonization</text>
+<text x="637" y="207" class="box-body">&#8226; Exact iff: (2 | L) &amp; phi in pi/2 + (2pi/L)Z</text>
+<text x="637" y="222" class="box-body">&#8226; Zero 2D DFS proved for b &gt; 4.6116</text>
+<text x="637" y="237" class="box-body">&#8226; Nf=2 Schwinger: dH_E / dtheta_- = 0</text>
+<text x="637" y="252" class="box-body">&#8226; a -&gt; 0 continuum screening strengthens</text>
+<rect x="20" y="294" width="880" height="80" rx="7" fill="#FEF2F2" stroke="#C0392B" stroke-width="1.8"/>
+<text x="32" y="314" class="box-title" style="fill:#C0392B;">Epistemic Firewall (Alpoege B.6): Explicitly Falsified Claims (Do Not Resuscitate)</text>
+<text x="32" y="331" class="box-body">&#8226; Cosmological Constant 2^-d (W0-1, P2-1C): overshoots Lambda_obs by 10^120x in exponent; Weinberg circularity.</text>
+<text x="32" y="346" class="box-body">&#8226; Finite-Volume 1/sqrt(p) Schwinger Ratchet (W1A, P2-1A, P3-1C): killed by unitality + 1/L finite-size gap even at m/g=0.</text>
+<text x="32" y="361" class="box-body">&#8226; 4D Electroweak SU(2)_L Lift (W2B), MFL CoW Metaphor (W2C), &amp; N=8 Scar Revivals (P2-2B): killed by parity/Poincare checks.</text>
+</svg>

@@ -1,0 +1,135 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\title{\textbf{Formal Verification, 156-Qubit Superconducting Execution, and Continuum Lattice Analysis of the Setspace ($\mathbb{Z}$-Graded Isometric Dilation) Framework}}
+
+\author{
+  Micro-Frontier Lab Audit Team\\
+  \small Inspired by and crediting \textbf{\texttt{@WhatMatMeans}} (originator of the Setspace schematic)\\
+  \small Public Artifacts: \url{https://github.com/jrobert1430-cyber/setspace-whatmatmeans-audit}
+}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a four-phase formal, computational, and quantum-hardware audit of the \emph{``Setspace extension of the Standard Model''} schematic originated by \textbf{\texttt{@WhatMatMeans}} ($n = 2N_{\mathrm{CS}}$, $x_\mu = (n_\mu, d_\mu)$, $Q_{\mathrm{Set}} = \mu - n - d + 1 = 0$, $2^d$ ancillary Hilbert-space register). Applying an adversarial Lakatosian falsification protocol, we cleanly separate claims that fail microscopic scrutiny from three sharp, verifiable cores:
+\textbf{(1) Formal Kernel (Lean 4.36):} We isolate the minimal parent structure---a $\mathbb{Z}$-graded isometric dilation (\texttt{W1B})---and machine-check all \textbf{57 / 57 theorems} in \texttt{W1B\_ZGradedDilation\_v2.lean} (\texttt{0} \texttt{sorry}, \texttt{42.9\,s}, standard axioms only), covering Page--Wootters clock invariants, boundary Crooks / mixed-state Petz recovery, and exact 2D decoherence-free subspace (DFS) boundaries.
+\textbf{(2) Real 156-Qubit Silicon Execution (\texttt{ibm\_fez}):} Running \textbf{28,672 shots} (\texttt{Job dcea25l97ukc738s8ig0}, \$0 Open Plan) on IBM Heron~r2, optimal degree-3 hub placement clears the $5\sigma$ Gate~0D threshold across $M = 1, 2, 3$ mid-circuit measurement-and-reset (MCMR) cycles ($73.2\sigma \to 30.2\sigma \to 18.8\sigma$ M3 \texttt{a\_any}; $15.7\sigma$ \texttt{a\_last} at $M=3$, 100 native \texttt{CZ} gates), the null control collapses to $+0.46\sigma$, and the hub layout outperforms a naive linear chain (136 \texttt{CZ}s) by $\mathbf{3.31\times}$ raw contrast ($\mathbf{3.21\times}$ SNR).
+\textbf{(3) $N_f=2$ Schwinger Continuum Limit ($a \to 0$):} Exact Abelian bosonization ($\partial\mathcal{H}_E/\partial\theta_- \equiv 0$) and quantum-number-conserving MPS ($\chi \le 256$, $N \le 24$) confirm that isovector $\theta$-quenches decouple from electric flux at linear order and exhibit strengthening continuum screening under both fast diabatic ($L_{\mathrm{phys}}=4.0$, $R = 1.034 \to 1.276$, Richardson $1.318$) and multi-cycle adiabatic ($L_{\mathrm{phys}}=6.0$, $T_{\mathrm{cycle}}=8.0$, $M=1,2$: $\Delta E_{\mathrm{el}}/\Delta N_p = 0.768 \to 0.401 \to 0.278$, Richardson $0.236$) drives.
+Conversely, we explicitly falsify $2^{-d}$ cosmological-constant scaling, 4D electroweak $SU(2)_L$ lifts, and finite-volume $1/\sqrt{p}$ unital Schwinger ratchets (even at $m/g = 0$, where exact sparse PBC diagonalization confirms $\Delta_{\mathrm{FS}} \ge 0.265 > 0$ across both $N \bmod 4$ staggered congruence classes).
+\end{abstract}
+
+\section{Provenance and Epistemic Contract}
+\textbf{Attribution (Hard Rule \#0):} Every formal proof, tensor-network simulation, quantum circuit, and falsification note in this work originates from and explicitly credits \textbf{\texttt{@WhatMatMeans}}, who proposed the Setspace conservation relation $Q_{\mathrm{Set}} = \mu - n - d + 1 = 0$ coupling a topological sector $n = 2N_{\mathrm{CS}}$ to an expanding $2^d$-dimensional ancillary Hilbert-space register.
+
+Our audit enforced a four-gate epistemic firewall: (i) all-time six-venue prior-art screening against canonical non-jargon terminology; (ii) positive-control and $5\sigma$ statistical power gating (Gate~0D); (iii) blind-critic failure-mode review and statement-only reproofing; and (iv) explicit Lakatosian falsification logging so dead ends are never silently resuscitated.
+
+\section{Formal Kernel: Lean 4.36 Verification of \texttt{W1B} (57 / 57 Theorems)}
+Stripping away unverified 4D field-theoretic extrapolations yields a clean, exact mathematical object (\texttt{W1B}): a $\mathbb{Z}$-graded isometric dilation $V : \mathcal{H}_S \to \mathcal{H}_S \otimes \mathcal{H}_C \otimes \mathcal{H}_A$ preserving $Q_{\mathrm{Set}} = \mu - n - d + 1 = 0$ with $V^\dagger V = I$. In \texttt{lean/W1B\_ZGradedDilation\_v2.lean}, all \textbf{57 / 57 theorems} compile cleanly in Lean~4.36 (`42.9\,s`, zero errors, zero \texttt{sorry}/\texttt{sorryAx}, depending strictly on standard axioms \texttt{[propext, Classical.choice, Quot.sound]}):
+\begin{itemize}
+  \item \textbf{Core Dilation (\texttt{G0}, \texttt{G1}, \texttt{G2}):} Exact isometry, grading conservation, and Stinespring-consistent channel reduction (15 Phase-2 core theorems + 10 Phase-3 \texttt{G2} extensions).
+  \item \textbf{Corollary 1 (Page--Wootters Clock Invariant):} Exact $c \leftrightarrow a$ conditional lock across $M$ MCMR cycles and exact contrast collapse ($\Delta_{LA} = 0$) when the $c \leftrightarrow a$ coupling is severed.
+  \item \textbf{Corollary 2 (Boundary Crooks \& Petz Recovery):} Quantum-channel Crooks fluctuation identity and mixed-state Petz recovery fidelity bounds; under non-unital feedback, information gain saturates canonical Sagawa--Ueda / Strasberg bounds ($I_{\mathrm{QC}} \le d \ln 2$) with no Setspace-specific excess.
+  \item \textbf{Corollary 3 (Regime B 2D DFS Boundary):} Exact necessary and sufficient condition $(2 \mid L) \wedge (\phi \in \frac{\pi}{2} + \frac{2\pi}{L}\mathbb{Z})$ for a 2D decoherence-free subspace, and proof of zero 2D DFS for $b > 4.6116$.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_lean_architecture_map.pdf}
+  \caption{Dependency architecture of the 57 machine-checked Lean 4.36 theorems in \texttt{W1B\_ZGradedDilation\_v2.lean} (zero \texttt{sorry}, standard axioms only) alongside the Lakatosian falsification firewall.}
+  \label{fig:lean}
+\end{figure}
+
+\section{Real 156-Qubit IBM Heron r2 (\texttt{ibm\_fez}) Hardware Execution}
+To test Corollary~1 (\texttt{W1B}) on real superconducting silicon, we compiled the 7-qubit Page--Wootters MCMR circuit (\texttt{m[0..3]} matter, \texttt{c[0]} clock, \texttt{a[0..1]} ancilla) to OpenQASM~3.0 and executed a 7-circuit batch ($4{,}096$ shots/circuit; \textbf{28,672 total shots}; $14.82\,\mathrm{s}$ wall time; \$0 IBM Quantum Open Plan) on \texttt{ibm\_fez} (\texttt{Job dcea25l97ukc738s8ig0}).
+
+Readout calibration circuits (\texttt{cal\_all0}, \texttt{cal\_all1}) directly measured asymmetric $T_1$ readout relaxation on \texttt{ibm\_fez}: $P(0|1) = 1.83\%$ versus $P(1|0) = 1.09\%$ ($1.68\times$ asymmetry), which we inverted via M3 calibration. Table~\ref{tab:ibm} and Figure~\ref{fig:ibm} summarize the results:
+\begin{enumerate}
+  \item \textbf{Multi-Cycle Survival ($M = 1..3$):} Optimal degree-3 heavy-hex hub placement (\texttt{hub\_setspace}, 3 SWAPs/cycle) clears Gate~0D ($> 5\sigma$) across all three cycles, retaining $\mathbf{18.8\sigma}$ (\texttt{a\_any}, M3) and $\mathbf{15.7\sigma}$ (\texttt{a\_last}, M3) at $M = 3$ (100 native \texttt{CZ} gates + 6 mid-circuit resets).
+  \item \textbf{Null Control Pass ($+0.46\sigma$):} Severing the $c \leftrightarrow a$ lock (\texttt{hub\_null\_c1\_M3}, 115 \texttt{CZ}s) collapses \texttt{a\_last} to $+0.0133$ ($+0.46\sigma$) and flips \texttt{a\_any} negative ($-0.1158$), ruling out readout or crosstalk artifacts.
+  \item \textbf{Heavy-Hex Routing Physics Confirmed ($3.31\times$ Contrast / $3.21\times$ SNR):} In the same job batch, naive linear placement (\texttt{linear\_setspace\_M3}, 7 SWAPs/cycle, 136 \texttt{CZ}s) degrades to $+0.1300$ raw ($+0.1679$ M3, $5.85\sigma$), confirming a $\mathbf{3.31\times}$ raw contrast ($\mathbf{3.05\times}$ M3) and $\mathbf{3.21\times}$ SNR advantage for degree-3 hub placement.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Real 156-qubit IBM Heron r2 (\texttt{ibm\_fez}, \texttt{Job dcea25l97ukc738s8ig0}, $4{,}096$ shots/circuit) Page--Wootters MCMR clock results. Measured readout calibration: $P(0|1)=1.83\%$, $P(1|0)=1.09\%$.}
+\label{tab:ibm}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Circuit & $M$ & Native \texttt{CZ} & \texttt{a\_last} M3 $\Delta_{LA}$ (SNR) & \texttt{a\_any} Raw $\Delta_{LA}$ & \texttt{a\_any} M3 $\Delta_{LA}$ (SNR) & Verdict \\
+\midrule
+\texttt{hub\_setspace\_M1} & 1 & 34 & $+0.7928$ ($73.2\sigma$) & $+0.7472$ & $+0.7928$ ($73.2\sigma$) & PASS \\
+\texttt{hub\_setspace\_M2} & 2 & 67 & $+0.2062$ ($14.3\sigma$) & $+0.4908$ & $+0.5367$ ($30.2\sigma$) & PASS \\
+\texttt{hub\_setspace\_M3} & 3 & 100 & $+0.1731$ ($15.7\sigma$) & $+0.4305$ & $+0.5120$ ($18.8\sigma$) & PASS \\
+\texttt{hub\_null\_c1\_M3} & 3 & 115 & $+0.0289$ ($+0.46\sigma$) & $-0.1158$ & $-0.1081$ (neg.) & NULL PASS \\
+\texttt{linear\_setspace\_M3} & 3 & 136 & $+0.0644$ ($6.50\sigma$) & $+0.1300$ & $+0.1679$ ($5.85\sigma$) & $3.21\times$ degraded \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_ibm_fez_hardware.pdf}
+  \caption{Real 156-qubit \texttt{ibm\_fez} execution (\texttt{Job dcea25l97ukc738s8ig0}, 28,672 shots). (a) M3-corrected $\mathrm{SNR}_{LA}$ across $M = 1..3$ vs.\ Gate~0D ($5\sigma$), linear layout, and null control. (b) $M = 3$ contrast $\Delta_{LA}$ (raw shaded, M3 solid) and measured asymmetric $T_1$ readout relaxation.}
+  \label{fig:ibm}
+\end{figure}
+
+To extend this benchmark into the $M = 4, 5$ coherence-wall regime ($135$--$168$ \texttt{CZ}s), we built and dry-run verified \texttt{qpu/run\_ibm\_heron\_phase4\_sweep.py}, which enumerates all isomorphic 7-qubit degree-3 hub embeddings on a backend's live \texttt{target} calibration graph, pins \texttt{initial\_layout} to the minimum-error hub, and enables \texttt{XY4} dynamical decoupling plus Pauli gate twirling with an unmitigated A/B control on the same hub.
+
+\section{$N_f=2$ Schwinger Continuum Limit and Chiral Gap Scaling}
+In the 1+1D two-flavor Schwinger model, rotating to isoscalar/isovector bosons $\phi_\pm = (\phi_u \pm \phi_d)/\sqrt{2}$ (verified symbolically via SymPy in \texttt{schwinger/p3\_1\_bosonization\_and\_continuum.py}) yields $\mu_2 = \sqrt{2}\,\mu_1 = \sqrt{2}\,g/\sqrt{\pi}$ and
+\begin{equation}
+  \mathcal{H}_E = \frac{1}{2}\mu_2^2 \left(\phi_+ + \frac{\theta_+}{\sqrt{2\pi}}\right)^2, \qquad
+  \frac{\partial \mathcal{H}_E}{\partial \theta_-} \equiv 0, \qquad
+  \left.\frac{\partial V_m}{\partial \phi_+}\right|_{\phi_+=0,\,\theta_+=0} \equiv 0.
+\end{equation}
+Thus a pure isovector $\theta$-quench ($\theta_u = -\theta_d = \theta_-$) injects energy directly into the light neutral pion mode $\phi_-$ and excites electric flux $\mathcal{H}_E$ only via quadratic parametric back-reaction suppressed by $O(m^2/\mu_2^2)$.
+
+Using QN-conserving 2DMRG/2TDVP MPS (\texttt{p3\_1\_bosonization\_and\_continuum.py} and Phase~4 \texttt{p4\_2\_adiabatic\_continuum\_and\_chiral\_scaling.py}) at fixed $m/g = 0.25$, $\theta_{\max} = \pi$, across $a \in \{1.0, 0.5, 0.25\}$:
+\begin{itemize}
+  \item \textbf{Diabatic Continuum Limit ($L_{\mathrm{phys}} = 4.0$, $T = 2.0$, $\chi \le 256$):} Both $N_f=1$ and $N_f=2$ IV produce positive pairs ($\Delta N_p > 0$). While $N_f=2$ IV $\Delta E_{\mathrm{el}}/\Delta N_p$ drops $0.5873 \to 0.4593 \to 0.3534$ ($\chi=128 \to 256$ drift $0.0005$, truncation $1.71 \times 10^{-9}$), the screening ratio $R(N_f=1 / N_f=2\ \mathrm{IV})$ strengthens monotonically $1.034 \to 1.148 \to 1.276$ ($a \to 0$ Richardson $1.318$; $R(N_f=2\ \mathrm{IS}/N_f=2\ \mathrm{IV}) = 1.107 \to 1.428$, Richardson $1.506$).
+  \item \textbf{Multi-Cycle Adiabatic Continuum Limit ($L_{\mathrm{phys}} = 6.0$, $T_{\mathrm{cycle}} = 8.0$, $M = 1, 2$, $N \le 24$):} Under the slow adiabatic ramp, the heavy gapped sectors ($N_f=1$ IS and $N_f=2$ IS) return elastically to the vacuum ($|\Delta N_p| \le 0.09$), whereas the light $N_f=2$ IV pion sector breaks adiabaticity and radiates substantial real pair density ($\Delta N_p = +0.490$ at $M=1$, $+0.735$ at $M=2$ at $N=24, a=0.25$; null control \texttt{C0} yields $\Delta N_p = 0.000$) while its electric energy per pair drops monotonically toward the continuum limit: $0.7675 \to 0.4008 \to 0.2775$ at $M=1$ (Richardson $0.2364$) and $0.6282 \to 0.4271 \to 0.3331$ at $M=2$ (Richardson $0.3018$).
+  \item \textbf{Chiral Limit ($m/g = 0$) Finite-Volume Gap:} Exact sparse PBC diagonalization up to $N = 8$ ($N_f=2$, $D = 4{,}900$) and $N = 10$ ($N_f=1$, $D = 252$) reveals the textbook $N \bmod 4$ staggered Dirac-cone boundary condition ($N \equiv 0 \pmod 4$ periodic vs.\ $N \equiv 2 \pmod 4$ anti-periodic momentum shift) and confirms a strict finite-volume gap $\Delta_{\mathrm{FS}} \ge 0.265 > 0$ on every finite ring ($N_f=2$: $0.3456, 1.0069, 0.4229$ for $N=4,6,8$; $N_f=1$: $0.2655, 1.0202, 0.3152, 0.7042$ for $N=4,6,8,10$). Combined with exact unitality (error $\le 1.7 \times 10^{-15}$), this explains why finite-volume $1/\sqrt{p}$ chiral ratchets fail even at $m/g = 0$.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_schwinger_continuum.pdf}
+  \caption{$N_f=2$ Schwinger continuum scaling and chiral gap audit. (a) Electric energy per pair $\Delta E_{\mathrm{el}}/\Delta N_p$ vs.\ $a^2$ across all strictly positive pair-production ($\Delta N_p > 0$) diabatic ($L=4.0$) and multi-cycle adiabatic ($L=6.0$, $M=1,2$) regimes, with $O(a^2)$ Richardson $a \to 0$ extrapolations. (b) Exact sparse PBC spectral gap $\Delta_{\mathrm{FS}}(N)$ at $m/g = 0$ separated by $N \bmod 4$ staggered congruence class, confirming $\Delta_{\mathrm{FS}} > 0$ at all finite $N$.}
+  \label{fig:schwinger}
+\end{figure}
+
+\section{Summary of Falsifications and Honest Scope}
+To maintain epistemic clarity, Table~\ref{tab:ledger} records every falsified hypothesis alongside our verified survivors. Neither our real \texttt{ibm\_fez} execution nor our 1+1D Schwinger MPS runs constitute evidence for 4D Standard Model extensions or cosmological-constant explanations; rather, they establish the exact domain where the \textbf{\texttt{@WhatMatMeans}} Setspace structure is mathematically rigorous (\texttt{W1B}, 57 Lean theorems), experimentally reproducible on NISQ hardware (\texttt{ibm\_fez}, $18.8\sigma$ at $M=3$), and physically realized in 1+1D two-flavor gauge dynamics.
+
+\begin{table}[t]
+\centering
+\caption{Consolidated Phase 1--4 Verification and Lakatosian Falsification Ledger.}
+\label{tab:ledger}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Track / ID & Verdict & Quantitative Evidence / Root Cause \\
+\midrule
+\texttt{W1B} Lean 4.36 & \textbf{VERIFIED} & 57 / 57 theorems, 0 \texttt{sorry}, 42.9\,s, std.\ axioms only \\
+\texttt{P3-3B} \texttt{ibm\_fez} QPU & \textbf{VERIFIED} & $73.2 \to 18.8\sigma$ ($M=1..3$), null $+0.46\sigma$, Hub $3.21\times$ SNR \\
+\texttt{P3-1 / P4-2} $N_f=2$ Schwinger & \textbf{SURVIVES} & $\partial\mathcal{H}_E/\partial\theta_- \equiv 0$; $a\to 0$ screening strengthens ($L=4,6$) \\
+\texttt{W0-1 / P2-1C} CC $2^{-d}$ & \textbf{KILLED} & Overshoots $\Lambda_{\mathrm{obs}}$ by $10^{120}\times$ in exponent; Weinberg circularity \\
+\texttt{W1A / P2-1A / P3-1C} Ratchet & \textbf{KILLED} & Unitality + $\Delta_{\mathrm{FS}} \ge 0.265 > 0$ kills $1/\sqrt{p}$ even at $m/g=0$ \\
+\texttt{P2-1B} Non-Unital Feedback & \textbf{REDUCES} & Exact Sagawa--Ueda saturation ($I_{\mathrm{QC}}/(d\ln 2) = 1.000$) \\
+\texttt{W2B / W2C / P2-2B} Lifts/Scars & \textbf{KILLED} & 4D $SU(2)_L$ parity kill; CoW metaphor kill; $N=8$ Poincar\'e artifact \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Acknowledgments}
+We gratefully credit \textbf{\texttt{@WhatMatMeans}} for originating the Setspace schematic that motivated this investigation. Quantum hardware experiments were executed on IBM Quantum's Open Plan (\texttt{ibm\_fez}, \texttt{Job dcea25l97ukc738s8ig0}) at \$0 cost.
+
+\end{document}

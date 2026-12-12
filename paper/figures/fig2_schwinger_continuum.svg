@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420">
+  <title>Figure 2: Nf=2 Schwinger a-&gt;0 Continuum Screening &amp; PBC Chiral Gap</title>
+  <style>
+    .title { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 11px; fill: #475569; }
+    .panel { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+    .axis { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #1E293B; }
+    .tick { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10px; fill: #475569; }
+    .annot { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10px; font-weight: 600; fill: #0F172A; }
+    .legend { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10px; fill: #1E293B; }
+    .box-title { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #0F172A; }
+    .box-body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9.8px; fill: #334155; }
+  </style>
+  <rect x="0" y="0" width="920" height="420" fill="#FFFFFF" />
+<text x="20" y="26" class="title">Figure 2. Nf=2 Schwinger Continuum Screening (a &#8594; 0) &amp; Finite-Volume Chiral Gap (m/g = 0)</text>
+<text x="20" y="43" class="subtitle">QN-Conserving MPS (2DMRG/2TDVP, &#967; &#8804; 256, N &#8804; 24) &amp; Exact Sparse PBC ED | Crediting @WhatMatMeans</text>
+<text x="68" y="66" class="panel">(a) Continuum Scaling of Electric Energy per Pair (dN_p &gt; 0)</text>
+<rect x="68" y="78" width="375" height="270" fill="#F8FAFC" stroke="#CBD5E1"/>
+<line x1="68" y1="328.7" x2="443" y2="328.7" stroke="#E2E8F0"/>
+<text x="60" y="332.2" text-anchor="end" class="tick">0.2</text>
+<line x1="68" y1="290.1" x2="443" y2="290.1" stroke="#E2E8F0"/>
+<text x="60" y="293.6" text-anchor="end" class="tick">0.3</text>
+<line x1="68" y1="251.6" x2="443" y2="251.6" stroke="#E2E8F0"/>
+<text x="60" y="255.1" text-anchor="end" class="tick">0.4</text>
+<line x1="68" y1="213.0" x2="443" y2="213.0" stroke="#E2E8F0"/>
+<text x="60" y="216.5" text-anchor="end" class="tick">0.5</text>
+<line x1="68" y1="174.4" x2="443" y2="174.4" stroke="#E2E8F0"/>
+<text x="60" y="177.9" text-anchor="end" class="tick">0.6</text>
+<line x1="68" y1="135.9" x2="443" y2="135.9" stroke="#E2E8F0"/>
+<text x="60" y="139.4" text-anchor="end" class="tick">0.7</text>
+<line x1="68" y1="97.3" x2="443" y2="97.3" stroke="#E2E8F0"/>
+<text x="60" y="100.8" text-anchor="end" class="tick">0.8</text>
+<line x1="93.0" y1="78" x2="93.0" y2="348" stroke="#E2E8F0"/>
+<text x="91.0" y="364" text-anchor="end" class="tick">a&#8594;0</text>
+<line x1="112.1" y1="78" x2="112.1" y2="348" stroke="#E2E8F0"/>
+<text x="115.1" y="364" text-anchor="start" class="tick">0.25&#178;</text>
+<line x1="169.4" y1="78" x2="169.4" y2="348" stroke="#E2E8F0"/>
+<text x="169.4" y="364" text-anchor="middle" class="tick">0.5&#178;</text>
+<line x1="398.6" y1="78" x2="398.6" y2="348" stroke="#E2E8F0"/>
+<text x="398.6" y="364" text-anchor="middle" class="tick">1.0&#178;</text>
+<polyline points="398.6,171.7 169.4,202.4 112.1,232.0" fill="none" stroke="#D55E00" stroke-width="2.3"/>
+<line x1="112.1" y1="232.0" x2="93.0" y2="241.8" stroke="#D55E00" stroke-width="1.6" stroke-dasharray="2,2"/>
+<circle cx="398.6" cy="171.7" r="4.2" fill="#D55E00" stroke="#fff" stroke-width="1"/>
+<circle cx="169.4" cy="202.4" r="4.2" fill="#D55E00" stroke="#fff" stroke-width="1"/>
+<circle cx="112.1" cy="232.0" r="4.2" fill="#D55E00" stroke="#fff" stroke-width="1"/>
+<polygon points="93.0,236.8 98.0,241.8 93.0,246.8 88.0,241.8" fill="#fff" stroke="#D55E00" stroke-width="2"/>
+<polyline points="398.6,179.3 169.4,228.7 112.1,269.6" fill="none" stroke="#0072B2" stroke-width="2.3"/>
+<line x1="112.1" y1="269.6" x2="93.0" y2="283.2" stroke="#0072B2" stroke-width="1.6" stroke-dasharray="2,2"/>
+<circle cx="398.6" cy="179.3" r="4.2" fill="#0072B2" stroke="#fff" stroke-width="1"/>
+<circle cx="169.4" cy="228.7" r="4.2" fill="#0072B2" stroke="#fff" stroke-width="1"/>
+<circle cx="112.1" cy="269.6" r="4.2" fill="#0072B2" stroke="#fff" stroke-width="1"/>
+<polygon points="93.0,278.2 98.0,283.2 93.0,288.2 88.0,283.2" fill="#fff" stroke="#0072B2" stroke-width="2"/>
+<polyline points="398.6,109.8 169.4,251.3 112.1,298.8" fill="none" stroke="#009E73" stroke-width="2.3" stroke-dasharray="6,3"/>
+<line x1="112.1" y1="298.8" x2="93.0" y2="314.7" stroke="#009E73" stroke-width="1.6" stroke-dasharray="2,2"/>
+<circle cx="398.6" cy="109.8" r="4.2" fill="#009E73" stroke="#fff" stroke-width="1"/>
+<circle cx="169.4" cy="251.3" r="4.2" fill="#009E73" stroke="#fff" stroke-width="1"/>
+<circle cx="112.1" cy="298.8" r="4.2" fill="#009E73" stroke="#fff" stroke-width="1"/>
+<polygon points="93.0,309.7 98.0,314.7 93.0,319.7 88.0,314.7" fill="#fff" stroke="#009E73" stroke-width="2"/>
+<polyline points="398.6,163.5 169.4,241.1 112.1,277.4" fill="none" stroke="#CC79A7" stroke-width="2.3" stroke-dasharray="4,3"/>
+<line x1="112.1" y1="277.4" x2="93.0" y2="289.4" stroke="#CC79A7" stroke-width="1.6" stroke-dasharray="2,2"/>
+<circle cx="398.6" cy="163.5" r="4.2" fill="#CC79A7" stroke="#fff" stroke-width="1"/>
+<circle cx="169.4" cy="241.1" r="4.2" fill="#CC79A7" stroke="#fff" stroke-width="1"/>
+<circle cx="112.1" cy="277.4" r="4.2" fill="#CC79A7" stroke="#fff" stroke-width="1"/>
+<polygon points="93.0,284.4 98.0,289.4 93.0,294.4 88.0,289.4" fill="#fff" stroke="#CC79A7" stroke-width="2"/>
+<rect x="80" y="86" width="218" height="76" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
+<line x1="88" y1="101" x2="108" y2="101" stroke="#D55E00" stroke-width="2.2"/>
+<text x="114" y="104.5" class="legend">Nf=1 IS Diabatic L=4 (0.425)</text>
+<line x1="88" y1="117" x2="108" y2="117" stroke="#0072B2" stroke-width="2.2"/>
+<text x="114" y="120.5" class="legend">Nf=2 IV Diabatic L=4 (0.318)</text>
+<line x1="88" y1="133" x2="108" y2="133" stroke="#009E73" stroke-width="2.2" stroke-dasharray="6,3"/>
+<text x="114" y="136.5" class="legend">Nf=2 IV Adiab. L=6 (M1) (0.236)</text>
+<line x1="88" y1="149" x2="108" y2="149" stroke="#CC79A7" stroke-width="2.2" stroke-dasharray="4,3"/>
+<text x="114" y="152.5" class="legend">Nf=2 IV Adiab. L=6 (M2) (0.302)</text>
+<text x="255.5" y="384" text-anchor="middle" class="axis">Squared Lattice Spacing a&#178; (Fixed L_phys)</text>
+<text x="18" y="213.0" transform="rotate(-90 18 213.0)" text-anchor="middle" class="axis">Electric Energy / Pair (&#916;E_el / &#916;N_p)</text>
+<text x="518" y="66" class="panel">(b) Sparse PBC Gap &#916;_FS(N) at m/g = 0 (N mod 4)</text>
+<rect x="518" y="78" width="375" height="270" fill="#F8FAFC" stroke="#CBD5E1"/>
+<line x1="518" y1="348.0" x2="893" y2="348.0" stroke="#E2E8F0"/>
+<text x="510" y="351.5" text-anchor="end" class="tick">0.0</text>
+<line x1="518" y1="310.0" x2="893" y2="310.0" stroke="#E2E8F0"/>
+<text x="510" y="313.5" text-anchor="end" class="tick">0.2</text>
+<line x1="518" y1="271.9" x2="893" y2="271.9" stroke="#E2E8F0"/>
+<text x="510" y="275.4" text-anchor="end" class="tick">0.4</text>
+<line x1="518" y1="233.9" x2="893" y2="233.9" stroke="#E2E8F0"/>
+<text x="510" y="237.4" text-anchor="end" class="tick">0.6</text>
+<line x1="518" y1="195.9" x2="893" y2="195.9" stroke="#E2E8F0"/>
+<text x="510" y="199.4" text-anchor="end" class="tick">0.8</text>
+<line x1="518" y1="157.9" x2="893" y2="157.9" stroke="#E2E8F0"/>
+<text x="510" y="161.4" text-anchor="end" class="tick">1.0</text>
+<line x1="553.0" y1="78" x2="553.0" y2="348" stroke="#E2E8F0"/>
+<text x="553.0" y="363" text-anchor="middle" class="tick">N=4</text>
+<text x="553.0" y="375" text-anchor="middle" class="tick" style="font-size:8.5px;">(0 mod 4)</text>
+<line x1="648.4" y1="78" x2="648.4" y2="348" stroke="#E2E8F0"/>
+<text x="648.4" y="363" text-anchor="middle" class="tick">N=6</text>
+<text x="648.4" y="375" text-anchor="middle" class="tick" style="font-size:8.5px;">(2 mod 4)</text>
+<line x1="743.8" y1="78" x2="743.8" y2="348" stroke="#E2E8F0"/>
+<text x="743.8" y="363" text-anchor="middle" class="tick">N=8</text>
+<text x="743.8" y="375" text-anchor="middle" class="tick" style="font-size:8.5px;">(0 mod 4)</text>
+<line x1="839.2" y1="78" x2="839.2" y2="348" stroke="#E2E8F0"/>
+<text x="839.2" y="363" text-anchor="middle" class="tick">N=10</text>
+<text x="839.2" y="375" text-anchor="middle" class="tick" style="font-size:8.5px;">(2 mod 4)</text>
+<line x1="518" y1="240.7" x2="893" y2="240.7" stroke="#D55E00" stroke-width="1.3" stroke-dasharray="5,4"/>
+<text x="887" y="235.7" text-anchor="end" class="tick" style="fill:#D55E00;font-weight:700;">Exact &#956;_1 = g/&#8730;&#960; = 0.564</text>
+<polyline points="553.0,297.5 743.8,288.1" fill="none" stroke="#D55E00" stroke-width="2.2"/>
+<polyline points="648.4,154.0 839.2,214.1" fill="none" stroke="#D55E00" stroke-width="2.2" stroke-dasharray="5,3"/>
+<polyline points="553.0,282.3 743.8,267.6" fill="none" stroke="#0072B2" stroke-width="2.2"/>
+<circle cx="553.0" cy="297.5" r="4.8" fill="#D55E00" stroke="#fff" stroke-width="1.2"/>
+<circle cx="648.4" cy="154.0" r="4.8" fill="#D55E00" stroke="#fff" stroke-width="1.2"/>
+<circle cx="743.8" cy="288.1" r="4.8" fill="#D55E00" stroke="#fff" stroke-width="1.2"/>
+<circle cx="839.2" cy="214.1" r="4.8" fill="#D55E00" stroke="#fff" stroke-width="1.2"/>
+<rect x="548.7" y="278.0" width="8.6" height="8.6" fill="#0072B2" stroke="#fff" stroke-width="1.2"/>
+<rect x="644.1" y="152.2" width="8.6" height="8.6" fill="#0072B2" stroke="#fff" stroke-width="1.2"/>
+<rect x="739.5" y="263.3" width="8.6" height="8.6" fill="#0072B2" stroke="#fff" stroke-width="1.2"/>
+<rect x="646" y="86" width="236" height="60" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
+<circle cx="660" cy="102" r="4" fill="#D55E00"/>
+<text x="672" y="105" class="legend">Nf=1 (N=4..10, approaches &#956;_1)</text>
+<rect x="656" y="115" width="8" height="8" fill="#0072B2"/>
+<text x="672" y="122" class="legend">Nf=2 (N=4..8, D&#8804;4900, gap&#8805;0.346)</text>
+<text x="656" y="138" class="tick" style="fill:#C0392B;font-weight:700;">All finite N gapped &#8658; W1A ratchet killed</text>
+<text x="705.5" y="389" text-anchor="middle" class="axis">Staggered PBC Ring Size N (a = 1)</text>
+<text x="472" y="213.0" transform="rotate(-90 472 213.0)" text-anchor="middle" class="axis">Spectral Gap &#916;_FS = E_1 &#8722; E_0</text>
+</svg>

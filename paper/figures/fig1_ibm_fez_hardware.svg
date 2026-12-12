@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="410" viewBox="0 0 920 410">
+  <title>Figure 1: Real 156-Qubit IBM Heron r2 (ibm_fez) Page-Wootters MCMR Verification</title>
+  <style>
+    .title { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 11px; fill: #475569; }
+    .panel { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+    .axis { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #1E293B; }
+    .tick { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10px; fill: #475569; }
+    .annot { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10px; font-weight: 600; fill: #0F172A; }
+    .legend { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10px; fill: #1E293B; }
+    .box-title { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #0F172A; }
+    .box-body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9.8px; fill: #334155; }
+  </style>
+  <rect x="0" y="0" width="920" height="410" fill="#FFFFFF" />
+<text x="20" y="26" class="title">Figure 1. Real 156-Qubit IBM Heron r2 (ibm_fez) Page-Wootters MCMR Clock Verification</text>
+<text x="20" y="43" class="subtitle">Job dcea25l97ukc738s8ig0 | 28,672 shots ($0 Open Plan) | Crediting @WhatMatMeans (Hard Rule #0)</text>
+<text x="68" y="66" class="panel">(a) Gate 0D Signal-to-Noise Ratio (M3-Corrected)</text>
+<rect x="68" y="78" width="375" height="265" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<line x1="68" y1="343.0" x2="443" y2="343.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="60" y="346.5" text-anchor="end" class="tick">0&#963;</text>
+<line x1="68" y1="309.9" x2="443" y2="309.9" stroke="#E2E8F0" stroke-width="1"/>
+<text x="60" y="313.4" text-anchor="end" class="tick">10&#963;</text>
+<line x1="68" y1="276.8" x2="443" y2="276.8" stroke="#E2E8F0" stroke-width="1"/>
+<text x="60" y="280.2" text-anchor="end" class="tick">20&#963;</text>
+<line x1="68" y1="243.6" x2="443" y2="243.6" stroke="#E2E8F0" stroke-width="1"/>
+<text x="60" y="247.1" text-anchor="end" class="tick">30&#963;</text>
+<line x1="68" y1="210.5" x2="443" y2="210.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="60" y="214.0" text-anchor="end" class="tick">40&#963;</text>
+<line x1="68" y1="177.4" x2="443" y2="177.4" stroke="#E2E8F0" stroke-width="1"/>
+<text x="60" y="180.9" text-anchor="end" class="tick">50&#963;</text>
+<line x1="68" y1="144.2" x2="443" y2="144.2" stroke="#E2E8F0" stroke-width="1"/>
+<text x="60" y="147.8" text-anchor="end" class="tick">60&#963;</text>
+<line x1="68" y1="111.1" x2="443" y2="111.1" stroke="#E2E8F0" stroke-width="1"/>
+<text x="60" y="114.6" text-anchor="end" class="tick">70&#963;</text>
+<line x1="68" y1="78.0" x2="443" y2="78.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="60" y="81.5" text-anchor="end" class="tick">80&#963;</text>
+<line x1="68" y1="326.4" x2="443" y2="326.4" stroke="#C0392B" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="76" y="321.4" text-anchor="start" class="tick" style="fill:#C0392B;font-weight:700;">Gate 0D (5&#963;)</text>
+<text x="126" y="361" text-anchor="middle" class="axis">M = 1</text>
+<text x="126" y="375" text-anchor="middle" class="tick">(34 CZ)</text>
+<text x="238" y="361" text-anchor="middle" class="axis">M = 2</text>
+<text x="238" y="375" text-anchor="middle" class="tick">(67 CZ)</text>
+<text x="348" y="361" text-anchor="middle" class="axis">M = 3</text>
+<text x="348" y="375" text-anchor="middle" class="tick">(100 CZ)</text>
+<polyline points="126.0,100.5 238.0,243.0 348.0,280.7" fill="none" stroke="#0072B2" stroke-width="2.6"/>
+<polyline points="126.0,100.5 238.0,295.6 348.0,291.0" fill="none" stroke="#009E73" stroke-width="2.2" stroke-dasharray="6,3"/>
+<circle cx="126.0" cy="100.5" r="5" fill="#0072B2" stroke="#fff" stroke-width="1.2"/>
+<text x="136.0" y="92.5" text-anchor="middle" class="annot" style="fill:#0072B2;">73.2&#963;</text>
+<circle cx="238.0" cy="243.0" r="5" fill="#0072B2" stroke="#fff" stroke-width="1.2"/>
+<text x="248.0" y="235.0" text-anchor="middle" class="annot" style="fill:#0072B2;">30.2&#963;</text>
+<circle cx="348.0" cy="280.7" r="5" fill="#0072B2" stroke="#fff" stroke-width="1.2"/>
+<text x="348.0" y="270.7" text-anchor="middle" class="annot" style="fill:#0072B2;">18.8&#963;</text>
+<rect x="234.0" y="291.6" width="8" height="8" fill="#009E73" stroke="#fff" stroke-width="1"/>
+<text x="210.0" y="311.6" text-anchor="middle" class="tick" style="fill:#009E73;font-weight:700;">14.3&#963;</text>
+<rect x="344.0" y="287.0" width="8" height="8" fill="#009E73" stroke="#fff" stroke-width="1"/>
+<text x="320.0" y="306.0" text-anchor="middle" class="tick" style="fill:#009E73;font-weight:700;">15.7&#963;</text>
+<polygon points="360,318.1 354,328.1 366,328.1" fill="#D55E00"/>
+<text x="370" y="326.6" class="tick" style="fill:#D55E00;font-weight:700;">Linear 5.85&#963;</text>
+<circle cx="360" cy="341.5" r="4.5" fill="#334155"/>
+<text x="370" y="339.5" class="tick" style="fill:#334155;font-weight:700;">Null +0.46&#963;</text>
+<rect x="213" y="94" width="218" height="66" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
+<line x1="223" y1="109" x2="245" y2="109" stroke="#0072B2" stroke-width="2.5"/>
+<text x="251" y="112" class="legend">Hub Setspace (a_any, M3)</text>
+<line x1="223" y1="126" x2="245" y2="126" stroke="#009E73" stroke-width="2.2" stroke-dasharray="5,3"/>
+<text x="251" y="129" class="legend">Hub Setspace (a_last, M3)</text>
+<polygon points="234,139 229,147 239,147" fill="#D55E00"/>
+<text x="251" y="146" class="legend">Linear M3 (136 CZ) | Null C1</text>
+<text x="18" y="210.5" transform="rotate(-90 18 210.5)" text-anchor="middle" class="axis">SNR_LA (&#963;)</text>
+<text x="518" y="66" class="panel">(b) M = 3 Contrast &#916;_LA: Hub vs. Linear vs. Null</text>
+<rect x="518" y="78" width="375" height="265" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<line x1="518" y1="325.3" x2="893" y2="325.3" stroke="#E2E8F0" stroke-width="1"/>
+<text x="510" y="328.8" text-anchor="end" class="tick">-0.1</text>
+<line x1="518" y1="290.0" x2="893" y2="290.0" stroke="#64748B" stroke-width="1.4"/>
+<text x="510" y="293.5" text-anchor="end" class="tick">+0.0</text>
+<line x1="518" y1="254.7" x2="893" y2="254.7" stroke="#E2E8F0" stroke-width="1"/>
+<text x="510" y="258.2" text-anchor="end" class="tick">+0.1</text>
+<line x1="518" y1="219.3" x2="893" y2="219.3" stroke="#E2E8F0" stroke-width="1"/>
+<text x="510" y="222.8" text-anchor="end" class="tick">+0.2</text>
+<line x1="518" y1="184.0" x2="893" y2="184.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="510" y="187.5" text-anchor="end" class="tick">+0.3</text>
+<line x1="518" y1="148.7" x2="893" y2="148.7" stroke="#E2E8F0" stroke-width="1"/>
+<text x="510" y="152.2" text-anchor="end" class="tick">+0.4</text>
+<line x1="518" y1="113.3" x2="893" y2="113.3" stroke="#E2E8F0" stroke-width="1"/>
+<text x="510" y="116.8" text-anchor="end" class="tick">+0.5</text>
+<line x1="518" y1="78.0" x2="893" y2="78.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="510" y="81.5" text-anchor="end" class="tick">+0.6</text>
+<rect x="540" y="137.9" width="28" height="152.1" fill="#0072B2" fill-opacity="0.45" stroke="#0072B2" stroke-width="1"/>
+<rect x="572" y="109.1" width="28" height="180.9" fill="#0072B2" stroke="#0072B2" stroke-width="1"/>
+<text x="586" y="103.1" text-anchor="middle" class="annot" style="fill:#0072B2;">+0.512</text>
+<text x="570" y="358" text-anchor="middle" class="tick">Hub M3</text>
+<text x="570" y="371" text-anchor="middle" class="tick">(100 CZ)</text>
+<rect x="628" y="244.1" width="28" height="45.9" fill="#D55E00" fill-opacity="0.45" stroke="#D55E00" stroke-width="1"/>
+<rect x="660" y="230.7" width="28" height="59.3" fill="#D55E00" stroke="#D55E00" stroke-width="1"/>
+<text x="674" y="224.7" text-anchor="middle" class="annot" style="fill:#D55E00;">+0.168</text>
+<text x="658" y="358" text-anchor="middle" class="tick">Linear M3</text>
+<text x="658" y="371" text-anchor="middle" class="tick">(136 CZ)</text>
+<rect x="716" y="285.3" width="28" height="4.7" fill="#334155" fill-opacity="0.45" stroke="#334155" stroke-width="1"/>
+<rect x="748" y="279.8" width="28" height="10.2" fill="#334155" stroke="#334155" stroke-width="1"/>
+<text x="762" y="273.8" text-anchor="middle" class="annot" style="fill:#334155;">+0.029</text>
+<text x="746" y="358" text-anchor="middle" class="tick">Null C1</text>
+<text x="746" y="371" text-anchor="middle" class="tick">(a_last)</text>
+<rect x="804" y="290.0" width="28" height="40.9" fill="#C0392B" fill-opacity="0.45" stroke="#C0392B" stroke-width="1"/>
+<rect x="836" y="290.0" width="28" height="38.2" fill="#C0392B" stroke="#C0392B" stroke-width="1"/>
+<text x="850" y="340.2" text-anchor="middle" class="annot" style="fill:#C0392B;">-0.108</text>
+<text x="834" y="358" text-anchor="middle" class="tick">Null C1</text>
+<text x="834" y="371" text-anchor="middle" class="tick">(a_any)</text>
+<rect x="652" y="88" width="234" height="72" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="661" y="105" class="annot" style="fill:#0072B2;">Hub vs. Linear: 3.31x raw / 3.05x M3</text>
+<text x="661" y="120" class="tick">SNR gain: 18.8&#963; vs. 5.85&#963; (3.21x)</text>
+<text x="661" y="136" class="tick">Measured T1 Readout Asymmetry:</text>
+<text x="661" y="150" class="annot">P(0|1)=1.83% vs P(1|0)=1.09% (1.68x)</text>
+<text x="472" y="210.5" transform="rotate(-90 472 210.5)" text-anchor="middle" class="axis">Page-Wootters Contrast &#916;_LA</text>
+</svg>
