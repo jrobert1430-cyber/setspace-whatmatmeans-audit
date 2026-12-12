@@ -159,6 +159,12 @@ def analyze_pub_counts(
     denom = max(1.0 - p01_est - p10_est, 1e-6)
     p_c1_m3 = float(np.clip((p_c1_raw - p10_est) / denom, 0.0, 1.0))
 
+    # Full joint (c_hist, a_hist, m_final) counts for lossless offline analysis & exact Delta_LA / SNR_LA
+    joint_counts: dict[str, int] = {}
+    for c_b, a_b, m_b in zip(c_bits, a_bits, m_bits):
+        key = f"{c_b}|{a_b}|{m_b}"
+        joint_counts[key] = joint_counts.get(key, 0) + 1
+
     # Full bitstring histogram summary (top 8)
     m_hist: dict[str, int] = {}
     for b in m_bits:
@@ -177,6 +183,7 @@ def analyze_pub_counts(
         "n_c1": int(n_c1),
         "top_matter_counts": top_m,
         "sample_a_hist_counts": dict(sorted(data.a_hist.get_counts().items(), key=lambda kv: -kv[1])[:8]),
+        "joint_counts": joint_counts,
     }
 
 
@@ -230,7 +237,7 @@ def main() -> None:
     from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2
 
     print("\n[2] Authenticating with IBM Quantum Platform...")
-    svc_kwargs: dict[str, Any] = {"token": token}
+    svc_kwargs: dict[str, Any] = {"channel": "ibm_quantum_platform", "token": token}
     if instance:
         svc_kwargs["instance"] = instance
     service = QiskitRuntimeService(**svc_kwargs)
