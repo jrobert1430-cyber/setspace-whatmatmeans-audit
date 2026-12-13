@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setspace (@WhatMatMeans) — Four-Phase Formal, QPU &amp; Lattice-QFT Audit</title>
+  <meta name="description" content="Independent four-phase audit of the Setspace framework (@WhatMatMeans): 57/57 Lean 4.36 theorems, 28,672 shots on IBM Heron r2 (ibm_fez), Nf=2 Schwinger continuum scaling, and Lakatosian falsifications.">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #f87171;
+      --ok: #4ade80;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      line-height: 1.2;
+      margin: 0 0 14px;
+      color: #f8fafc;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 36px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #f8fafc;
+    }
+    p, li { color: var(--text); }
+    .lead {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 22px 0;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat .v { font-size: 1.45rem; font-weight: 700; margin-top: 4px; color: #f8fafc; }
+    .stat .v.bad { color: var(--danger); }
+    .stat .v.good { color: var(--ok); }
+    .stat .v.info { color: var(--accent); }
+    .stat .v.purple { color: var(--purple); }
+    .stat .s { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    figure {
+      margin: 26px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    figure img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 10px; padding: 0 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 0.90rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: #172033; color: #cbd5e1; font-weight: 600; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:last-child td { border-bottom: none; }
+    .pill-bad { color: var(--danger); font-weight: 600; }
+    .pill-good { color: var(--ok); font-weight: 600; }
+    .pill-info { color: var(--accent); font-weight: 600; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.87em;
+      background: #1e293b;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #e2e8f0;
+    }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+    }
+    pre code { background: none; padding: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 24px; }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+    .btn:hover { background: #263449; text-decoration: none; }
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Four-Phase Formal, QPU &amp; Lattice-QFT Audit</div>
+  <h1>Setspace (<code>@WhatMatMeans</code>) Companion Bundle</h1>
+  <p class="lead">Adversarial verification of the <em>&ldquo;Setspace extension of the Standard Model&rdquo;</em> schematic (<code>n = 2N_CS</code>, <code>x_&mu; = (n_&mu;, d_&mu;)</code>, <code>&mu; = n_&mu; + d_&mu; &minus; 1</code>, <code>2^d</code> ancillary register) across Lean 4.36, 156-qubit IBM Heron r2 silicon, and 1+1D <code>N_f = 2</code> Schwinger MPS continuum scaling.</p>
+
+  <div class="links">
+    <a class="btn" href="https://github.com/jrobert1430-cyber/setspace-whatmatmeans-audit">GitHub Repository</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/setspace-whatmatmeans-audit/blob/main/paper/setspace_audit_preprint.pdf">5-Page Preprint PDF</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/setspace-whatmatmeans-audit/blob/main/lean/W1B_ZGradedDilation_v2.lean">W1B Lean 4.36 Proof</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/setspace-whatmatmeans-audit/blob/main/docs/Setspace_WhatMatMeans_Hub.md">Wave 0&ndash;4 Hub Ledger</a>
+    <a class="btn" href="assets/setspace_standard_model_extension.jpg">Originating Schematic</a>
+  </div>
+
+  <div class="callout">
+    <strong>Plain-English Bottom Line:</strong> Under a four-gate epistemic firewall (all-time prior-art screening, 5&sigma; Gate 0D power checks, blind-critic failure-mode testing, and explicit Lakatosian falsification), overclaims such as <code>2^-d</code> cosmological-constant suppression, 4D <code>SU(2)_L</code> lifts, and finite-volume <code>1/&radic;p</code> Schwinger ratchets are cleanly killed. What survives is sharp and reproducible: <strong>(1) 57 / 57 machine-checked Lean 4.36 theorems</strong> for the Z-graded isometric dilation parent structure (<code>W1B</code>), <strong>(2) 28,672 shots on real 156-qubit IBM Heron r2 (<code>ibm_fez</code>)</strong> clearing <code>18.8&sigma;</code> at <code>M = 3</code> with a <code>+0.46&sigma;</code> null control, and <strong>(3) strengthening continuum (<code>a &rarr; 0</code>) flux screening</strong> in 1+1D <code>N_f = 2</code> Schwinger lattice QFT.
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k">Lean 4.36 Kernel (W1B)</div>
+      <div class="v purple">57 / 57</div>
+      <div class="s">0 sorry &middot; 42.9s &middot; standard axioms only</div>
+    </div>
+    <div class="stat">
+      <div class="k">Real Silicon (ibm_fez)</div>
+      <div class="v info">18.8&sigma; at M = 3</div>
+      <div class="s">28,672 shots &middot; null +0.46&sigma; &middot; 3.21&times; hub SNR</div>
+    </div>
+    <div class="stat">
+      <div class="k">Nf=2 Schwinger (a &rarr; 0)</div>
+      <div class="v good">R = 1.318&times;</div>
+      <div class="s">vs Nf=1 (1.506&times; vs Nf=2 IS) &middot; &part;H_E/&part;&theta;_- &equiv; 0</div>
+    </div>
+    <div class="stat">
+      <div class="k">Falsified Claims</div>
+      <div class="v bad">4 Killed / Reduced</div>
+      <div class="s">CC 2^-d &middot; 1/&radic;p ratchet &middot; &gt; d ln 2 &middot; 4D SU(2)_L</div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="overview.svg" alt="Setspace Four-Phase Audit Overview showing Lean 4.36 verification, IBM Heron r2 results, Nf=2 Schwinger continuum scaling, and Lakatosian falsifications">
+    <figcaption><strong>Four-Phase Audit Overview:</strong> Left-to-right summary of the three verified pillars (<code>W1B</code> Lean 4.36 formalization, 156-qubit <code>ibm_fez</code> Page&ndash;Wootters MCMR execution, and 1+1D <code>N_f = 2</code> Schwinger continuum screening) above the Lakatosian falsification firewall. All local runs used <code>frontier_calls = 0</code> at <code>$0</code> cloud/QPU spend.</figcaption>
+  </figure>
+
+  <h2>1. Real 156-Qubit IBM Heron r2 (<code>ibm_fez</code>) Execution</h2>
+  <p>We compiled the 7-qubit Page&ndash;Wootters mid-circuit measurement-and-reset (MCMR) clock protocol (<code>m[0..3]</code>, <code>c[0]</code>, <code>a[0..1]</code>) and executed <code>7</code> circuits &times; <code>4,096</code> shots = <code>28,672</code> shots on <code>ibm_fez</code> (Job ID <code>dcea25l97ukc738s8ig0</code>, <code>14.82s</code> wall time, <code>$0</code> Open Plan). Calibration circuits measured asymmetric <code>T_1</code> readout relaxation (<code>P(0|1) = 1.83%</code> vs. <code>P(1|0) = 1.09%</code>), inverted via M3 calibration.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Circuit</th>
+        <th class="num">M</th>
+        <th class="num">Native CZ</th>
+        <th class="num">a_last M3 &Delta;_LA (SNR)</th>
+        <th class="num">a_any Raw &Delta;_LA</th>
+        <th class="num">a_any M3 &Delta;_LA (SNR)</th>
+        <th>Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>hub_setspace_M1</code></td>
+        <td class="num">1</td>
+        <td class="num">34</td>
+        <td class="num">+0.7928 (73.2&sigma;)</td>
+        <td class="num">+0.7472</td>
+        <td class="num">+0.7928 (73.2&sigma;)</td>
+        <td class="pill-good">PASS (&gt; 5&sigma;)</td>
+      </tr>
+      <tr>
+        <td><code>hub_setspace_M2</code></td>
+        <td class="num">2</td>
+        <td class="num">67</td>
+        <td class="num">+0.2062 (14.3&sigma;)</td>
+        <td class="num">+0.4908</td>
+        <td class="num">+0.5367 (30.2&sigma;)</td>
+        <td class="pill-good">PASS (&gt; 5&sigma;)</td>
+      </tr>
+      <tr>
+        <td><code>hub_setspace_M3</code></td>
+        <td class="num">3</td>
+        <td class="num">100</td>
+        <td class="num">+0.1731 (15.7&sigma;)</td>
+        <td class="num">+0.4305</td>
+        <td class="num">+0.5120 (18.8&sigma;)</td>
+        <td class="pill-good">PASS (&gt; 5&sigma;)</td>
+      </tr>
+      <tr>
+        <td><code>hub_null_c1_M3</code></td>
+        <td class="num">3</td>
+        <td class="num">115</td>
+        <td class="num">+0.0289 (+0.46&sigma;)</td>
+        <td class="num">&minus;0.1158</td>
+        <td class="num">&minus;0.1081 (neg.)</td>
+        <td class="pill-good">NULL PASS</td>
+      </tr>
+      <tr>
+        <td><code>linear_setspace_M3</code></td>
+        <td class="num">3</td>
+        <td class="num">136</td>
+        <td class="num">+0.0644 (6.50&sigma;)</td>
+        <td class="num">+0.1300</td>
+        <td class="num">+0.1679 (5.85&sigma;)</td>
+        <td class="pill-info">3.21&times; degraded vs. Hub</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Degree-3 heavy-hex hub placement (<code>100</code> CZs) beats naive linear placement (<code>136</code> CZs) by <strong><code>3.31&times;</code> raw contrast</strong> (<code>3.05&times;</code> M3) and <strong><code>3.21&times;</code> SNR</strong> on the exact same chip and job batch. Full stress simulations (including Quantinuum H2-1 all-to-all <code>71.2 &rarr; 22.3&sigma;</code> at <code>M=1..4</code> and qutrit <code>|2&rang;</code> leakage) are in <a href="https://github.com/jrobert1430-cyber/setspace-whatmatmeans-audit/blob/main/docs/P3_3A_QPU_Heron_SWAP_and_Leakage_Stress.md">P3-3A</a> and <a href="https://github.com/jrobert1430-cyber/setspace-whatmatmeans-audit/blob/main/docs/P3_3B_IBM_Heron_Real_Hardware_Report.md">P3-3B</a>.</p>
+
+  <h2>2. 1+1D <code>N_f = 2</code> Schwinger Bosonization &amp; Continuum Limit (<code>a &rarr; 0</code>)</h2>
+  <p>SymPy-verified two-flavor Abelian bosonization in the <code>(&phi;_+, &phi;_-)</code> basis proves <code>&mu;_2 = &radic;2 &mu;_1</code>, <code>&part;H_E/&part;&theta;_- &equiv; 0</code>, and <code>&part;V_m/&part;&phi;_+|_{&phi;_+=0, IV} &equiv; 0</code>. Pure isovector flux (<code>&theta;_u = &minus;&theta;_d</code>) drives the light neutral pion <code>&phi;_-</code> and enters electric flux only at <code>O(m&sup2;/&mu;_2&sup2;)</code>. Fixed-volume QN-conserving MPS (<code>L_phys = 4.0</code>, <code>m/g = 0.25</code>, <code>&theta;_max = &pi;</code>, <code>&chi; &le; 256</code>, <code>trunc = 1.71e-9</code>) shows the screening ratio strengthens monotonically as <code>a &rarr; 0</code>:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Lattice Spacing <code>a</code></th>
+        <th class="num">Sites <code>N</code></th>
+        <th class="num"><code>Nf=2 IV</code> el/pair</th>
+        <th class="num"><code>Nf=1 IS</code> el/pair</th>
+        <th class="num"><code>Nf=2 IS</code> el/pair</th>
+        <th class="num"><code>R(Nf1 / Nf2_IV)</code></th>
+        <th class="num"><code>R(Nf2_IS / Nf2_IV)</code></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>a = 1.00</code></td>
+        <td class="num">4</td>
+        <td class="num">0.5873 (&chi;=64)</td>
+        <td class="num">0.6071</td>
+        <td class="num">0.6502</td>
+        <td class="num">1.034&times;</td>
+        <td class="num">1.107&times;</td>
+      </tr>
+      <tr>
+        <td><code>a = 0.50</code></td>
+        <td class="num">8</td>
+        <td class="num">0.4593 (&chi;=128)</td>
+        <td class="num">0.5274</td>
+        <td class="num">0.5806</td>
+        <td class="num">1.148&times;</td>
+        <td class="num">1.264&times;</td>
+      </tr>
+      <tr>
+        <td><code>a = 0.25</code></td>
+        <td class="num">16</td>
+        <td class="num">0.3534 (&chi;=256)</td>
+        <td class="num">0.4508</td>
+        <td class="num">0.5045</td>
+        <td class="num pill-good">1.276&times;</td>
+        <td class="num pill-good">1.428&times;</td>
+      </tr>
+      <tr>
+        <td><strong><code>a &rarr; 0</code> (<code>O(a&sup2;)</code> Rich.)</strong></td>
+        <td class="num">&infin;</td>
+        <td class="num"><strong>0.3181</strong></td>
+        <td class="num">0.4253</td>
+        <td class="num">0.4791</td>
+        <td class="num pill-good">1.318&times;</td>
+        <td class="num pill-good">1.506&times;</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Under multi-cycle adiabatic ramps (<code>L_phys = 6.0</code>, <code>T_cycle = 8.0</code>, <code>M = 1, 2</code>, <code>N &le; 24</code>), heavy isoscalar drives return elastically (<code>|&Delta;N_p| &le; 0.09</code>) while <code>Nf=2 IV</code> radiates pairs (<code>&Delta;N_p = +0.490 &rarr; +0.735</code>) with <code>el/pair</code> dropping <code>0.7675 &rarr; 0.4008 &rarr; 0.2775</code> at <code>M = 1</code> (Richardson <code>0.2364</code>; <code>0.3018</code> at <code>M = 2</code>). Exact sparse PBC diagonalization at <code>m/g = 0</code> confirms <code>&Delta;_FS &ge; 0.265 &gt; 0</code> across both <code>N mod 4</code> staggered congruence classes (<a href="https://github.com/jrobert1430-cyber/setspace-whatmatmeans-audit/blob/main/docs/P4_2_Nf2_Adiabatic_Continuum_and_Chiral_Gap.md">P4-2</a>).</p>
+
+  <h2>3. Consolidated Verification &amp; Falsification Ledger</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Track / ID</th>
+        <th>Verdict</th>
+        <th>Quantitative Evidence / Root Cause</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>W1B</code> Lean 4.36 (<a href="https://github.com/jrobert1430-cyber/setspace-whatmatmeans-audit/blob/main/docs/P3_2_Lean4_W1B_v2_Full_Formalization.md">P3-2</a>)</td>
+        <td class="pill-good">VERIFIED</td>
+        <td><code>57 / 57</code> theorems, <code>0</code> <code>sorry</code>, <code>42.906s</code>, standard axioms <code>[propext, Classical.choice, Quot.sound]</code> only (G0&ndash;G2, Page&ndash;Wootters, Boundary Crooks, 2D DFS, Petz <code>F = 1</code>).</td>
+      </tr>
+      <tr>
+        <td><code>P3-3B</code> <code>ibm_fez</code> QPU (<a href="https://github.com/jrobert1430-cyber/setspace-whatmatmeans-audit/blob/main/docs/P3_3B_IBM_Heron_Real_Hardware_Report.md">P3-3B</a>)</td>
+        <td class="pill-good">VERIFIED</td>
+        <td><code>73.2&sigma; &rarr; 30.2&sigma; &rarr; 18.8&sigma;</code> (<code>M=1..3</code>), null <code>+0.46&sigma;</code>, Hub beats Linear by <code>3.31&times;</code> contrast / <code>3.21&times;</code> SNR.</td>
+      </tr>
+      <tr>
+        <td><code>P3-1 / P4-2</code> <code>Nf=2</code> Schwinger</td>
+        <td class="pill-good">SURVIVES</td>
+        <td><code>&part;H_E/&part;&theta;_- &equiv; 0</code>; <code>a &rarr; 0</code> screening strengthens monotonically (<code>L=4, 6</code>).</td>
+      </tr>
+      <tr>
+        <td><code>W0-1 / P2-1C</code> CC <code>2^-d</code> (<a href="https://github.com/jrobert1430-cyber/setspace-whatmatmeans-audit/blob/main/docs/P2_1_Axiom_Inversion_Swarm_Verdict.md">P2-1</a>)</td>
+        <td class="pill-bad">KILLED</td>
+        <td>Overshoots <code>&Lambda;_obs</code> by <code>10^120&times;</code> in the exponent; Weinberg (1989) circularity.</td>
+      </tr>
+      <tr>
+        <td><code>W1A / P2-1A / P3-1C</code> Ratchet</td>
+        <td class="pill-bad">KILLED</td>
+        <td>Exact unitality (<code>err &le; 1.7e-15</code>) + PBC finite-size gap <code>&Delta;_FS &ge; 0.265 &gt; 0</code> kills <code>1/&radic;p</code> even at <code>m/g = 0</code>.</td>
+      </tr>
+      <tr>
+        <td><code>P2-1B</code> Non-Unital Feedback</td>
+        <td class="pill-info">REDUCES</td>
+        <td>Saturates canonical Sagawa&ndash;Ueda / Strasberg bounds exactly (<code>I_QC / (d ln 2) = 1.000</code>).</td>
+      </tr>
+      <tr>
+        <td><code>W2B / W2C / P2-2B</code> Lifts / Scars</td>
+        <td class="pill-bad">KILLED</td>
+        <td>4D <code>SU(2)_L</code> parity kill; CoW metaphor kill; <code>N = 8</code> revivals are finite-size Poincar&eacute; recurrence.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Assumptions, Verification &amp; How to Challenge / Reproduce</h2>
+  <ul>
+    <li><strong>Exact Lean Scope:</strong> <code>lean/W1B_ZGradedDilation_v2.lean</code> formalizes finite-dimensional Z-graded isometric dilations (quantum-information kinematics) &mdash; not a 4D Yang&ndash;Mills or Standard Model proof. Inspect <code>#print axioms</code> output in <a href="https://github.com/jrobert1430-cyber/setspace-whatmatmeans-audit/blob/main/lean/AUDIT.md">lean/AUDIT.md</a>.</li>
+    <li><strong>Hardware &amp; Noise Assumptions:</strong> <code>ibm_fez</code> execution uses M3 readout mitigation from same-batch calibration circuits (<code>cal_all0</code>, <code>cal_all1</code>) and explicit null control <code>hub_null_c1_M3</code>. Re-analyze the raw joint counts directly in <a href="https://github.com/jrobert1430-cyber/setspace-whatmatmeans-audit/blob/main/qpu/heron_real_hardware_results.json">qpu/heron_real_hardware_results.json</a>.</li>
+    <li><strong>Falsification Hooks:</strong> These survivors would be falsified by: (a) a custom axiom or <code>sorry</code> in <code>W1B_ZGradedDilation_v2.lean</code>, (b) failing Gate 0D (<code>5&sigma;</code>) on <code>hub_setspace</code> under M3 calibration (or observing <code>&gt; 5&sigma;</code> on <code>hub_null_c1</code>), or (c) observing <code>el/pair</code> inversion (<code>Nf=2 IV &ge; Nf=1</code>) at <code>a &lt; 0.25</code> and <code>&chi; &gt; 256</code>.</li>
+    <li><strong>Full Documentation Index:</strong> <a href="https://github.com/jrobert1430-cyber/setspace-whatmatmeans-audit/blob/main/docs/P2_4A_WhatMatMeans_Two_Register_Outward_Brief.md">P2-4A Two-Register Brief</a> &middot; <a href="https://github.com/jrobert1430-cyber/setspace-whatmatmeans-audit/blob/main/docs/P3_1_Nf2_Bosonization_Continuum_and_Chiral_Limit.md">P3-1 Continuum</a> &middot; <a href="https://github.com/jrobert1430-cyber/setspace-whatmatmeans-audit/blob/main/docs/P4_2_Nf2_Adiabatic_Continuum_and_Chiral_Gap.md">P4-2 Adiabatic &amp; Chiral Gap</a> &middot; <a href="https://github.com/jrobert1430-cyber/setspace-whatmatmeans-audit/blob/main/docs/P4_4_Azure_Quantum_H2_1_Credits_Proposal.md">P4-4 H2-1 Proposal</a>.</li>
+  </ul>
+
+  <pre><code># 1. Machine-check all 57 Lean 4.36 theorems (inside a Lean 4.36 + Mathlib project)
+lake env lean lean/W1B_ZGradedDilation_v2.lean
+
+# 2. Dry-run QPU OpenQASM 3.0 routing &amp; Phase 4 mitigation sweep ($0, no API key)
+python3 qpu/p3_3a_hardware_submission_pack.py
+python3 qpu/run_ibm_heron_phase4_sweep.py --dry-run
+
+# 3. Reproduce Nf=2 Schwinger bosonization, continuum MPS &amp; falsifications (frontier_calls = 0)
+python3 schwinger/p3_1_bosonization_and_continuum.py
+python3 schwinger/p4_2_adiabatic_continuum_and_chiral_scaling.py
+python3 falsifications/p2_1c_intensive_horizon_audit.py</code></pre>
+
+  <footer>
+    Originated from and crediting <strong><code>@WhatMatMeans</code></strong> (<em>&ldquo;Setspace extension of the Standard Model&rdquo;</em>). Quantum hardware verification executed on IBM Quantum Open Plan (<code>ibm_fez</code>, Job <code>dcea25l97ukc738s8ig0</code>) at <code>$0</code> cost.
+  </footer>
+</main>
+</body>
+</html>

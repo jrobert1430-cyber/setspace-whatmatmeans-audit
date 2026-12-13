@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Setspace (@WhatMatMeans) Four-Phase Audit Overview">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .title { fill: #f8fafc; font-size: 18px; font-weight: 700; }
+      .eyebrow { fill: #38bdf8; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; }
+      .card-title { fill: #f8fafc; font-size: 13px; font-weight: 700; }
+      .kpi-purple { fill: #a78bfa; font-size: 22px; font-weight: 800; }
+      .kpi-cyan { fill: #38bdf8; font-size: 22px; font-weight: 800; }
+      .kpi-green { fill: #4ade80; font-size: 22px; font-weight: 800; }
+      .kpi-sub { fill: #cbd5e1; font-size: 10.5px; }
+      .label { fill: #e2e8f0; font-size: 10.5px; }
+      .muted { fill: #94a3b8; font-size: 9.8px; }
+      .pill-ok { fill: #4ade80; font-size: 9.5px; font-weight: 700; }
+      .pill-bad { fill: #f87171; font-size: 9.5px; font-weight: 700; }
+      .pill-info { fill: #38bdf8; font-size: 9.5px; font-weight: 700; }
+      .kill-head { fill: #f8fafc; font-size: 11px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="400" fill="#0f172a" rx="12" />
+
+  <!-- Top Header -->
+  <text x="24" y="26" class="sans eyebrow">FOUR-PHASE EPISTEMIC AUDIT · ORIGINATED BY @WHATMATMEANS</text>
+  <text x="24" y="47" class="sans title">Setspace Framework: Verified Survivors vs. Falsified Claims</text>
+  <text x="936" y="47" text-anchor="end" class="mono muted">frontier_calls = 0 · $0 cloud/QPU</text>
+  <line x1="24" y1="58" x2="936" y2="58" stroke="#1e293b" stroke-width="1.5" />
+
+  <!-- Pillar 1: Lean 4.36 Kernel -->
+  <rect x="24" y="70" width="294" height="214" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1" />
+  <rect x="24" y="70" width="294" height="4" rx="2" fill="#a78bfa" />
+  <text x="40" y="92" class="sans eyebrow" style="fill:#a78bfa;">PILLAR 1 · LEAN 4.36 KERNEL</text>
+  <text x="40" y="112" class="sans card-title">W1B_ZGradedDilation_v2.lean</text>
+  <text x="40" y="142" class="sans kpi-purple">57 / 57 Theorems</text>
+  <text x="40" y="159" class="sans kpi-sub">0 sorry · 42.9s compile · standard axioms only</text>
+  <line x1="40" y1="170" x2="302" y2="170" stroke="#334155" stroke-width="1" />
+  <text x="40" y="187" class="sans label">• G0–G2: Z-graded isometric dilation</text>
+  <text x="40" y="205" class="sans label">• Cor 1: Page–Wootters clock invariant</text>
+  <text x="40" y="223" class="sans label">• Cor 2: Boundary Crooks &amp; Petz dual</text>
+  <text x="40" y="241" class="sans label">• Cor 3: Exact 2D DFS &amp; Petz F = 1</text>
+  <rect x="40" y="253" width="262" height="20" rx="5" fill="#0f172a" />
+  <text x="171" y="266" text-anchor="middle" class="mono pill-ok">AXIOMS: propext · Classical.choice · Quot.sound</text>
+
+  <!-- Pillar 2: Real 156-Qubit IBM Heron r2 -->
+  <rect x="333" y="70" width="294" height="214" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1" />
+  <rect x="333" y="70" width="294" height="4" rx="2" fill="#38bdf8" />
+  <text x="349" y="92" class="sans eyebrow">PILLAR 2 · REAL 156Q SILICON (ibm_fez)</text>
+  <text x="349" y="112" class="sans card-title">Page–Wootters MCMR Clock</text>
+  <text x="349" y="142" class="sans kpi-cyan">18.8σ at M = 3</text>
+  <text x="349" y="159" class="sans kpi-sub">28,672 shots · M1: 73.2σ → M2: 30.2σ → M3: 18.8σ</text>
+  <line x1="349" y1="170" x2="611" y2="170" stroke="#334155" stroke-width="1" />
+
+  <text x="349" y="187" class="sans muted">M = 3 a_any M3-SNR vs. Gate 0D (5σ threshold)</text>
+  <line x1="470" y1="194" x2="470" y2="250" stroke="#f87171" stroke-width="1.2" stroke-dasharray="3,2" />
+  <text x="470" y="260" text-anchor="middle" class="mono muted" style="fill:#f87171;">5σ Gate 0D</text>
+
+  <text x="349" y="207" class="mono label">Hub M3</text>
+  <rect x="437" y="197" width="124" height="12" rx="3" fill="#4ade80" />
+  <text x="566" y="207" class="mono pill-ok">18.8σ</text>
+
+  <text x="349" y="226" class="mono label">Linear M3</text>
+  <rect x="437" y="216" width="38.5" height="12" rx="3" fill="#38bdf8" />
+  <text x="481" y="226" class="mono pill-info">5.85σ</text>
+
+  <text x="349" y="245" class="mono label">Null C1</text>
+  <rect x="437" y="235" width="4" height="12" rx="2" fill="#94a3b8" />
+  <text x="446" y="245" class="mono muted">+0.46σ (a_last)</text>
+
+  <text x="349" y="274" class="sans muted">Hub (100 CZ) beats Linear (136 CZ) by 3.31× contrast / 3.21× SNR</text>
+
+  <!-- Pillar 3: Nf=2 Schwinger Continuum Limit -->
+  <rect x="642" y="70" width="294" height="214" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1" />
+  <rect x="642" y="70" width="294" height="4" rx="2" fill="#4ade80" />
+  <text x="658" y="92" class="sans eyebrow" style="fill:#4ade80;">PILLAR 3 · 1+1D Nf=2 SCHWINGER QFT</text>
+  <text x="658" y="112" class="sans card-title">Isovector Flux Screening (a → 0)</text>
+  <text x="658" y="142" class="sans kpi-green">R = 1.318× / 1.506×</text>
+  <text x="658" y="159" class="sans kpi-sub">∂H_E/∂θ_- ≡ 0 · χ ≤ 256 (trunc 1.71e-9)</text>
+  <line x1="658" y1="170" x2="920" y2="170" stroke="#334155" stroke-width="1" />
+
+  <text x="658" y="187" class="sans muted">Diabatic L=4.0 Nf=2 IV el/pair (monotone drop as a → 0)</text>
+  <text x="658" y="206" class="mono label">a = 1.00</text>
+  <rect x="748" y="196" width="131" height="11" rx="3" fill="#64748b" />
+  <text x="884" y="205" class="mono label">0.5873</text>
+
+  <text x="658" y="223" class="mono label">a = 0.50</text>
+  <rect x="748" y="213" width="102" height="11" rx="3" fill="#38bdf8" />
+  <text x="855" y="222" class="mono label">0.4593</text>
+
+  <text x="658" y="240" class="mono label">a = 0.25</text>
+  <rect x="748" y="230" width="79" height="11" rx="3" fill="#4ade80" />
+  <text x="832" y="239" class="mono pill-ok">0.3534</text>
+
+  <text x="658" y="257" class="mono label">a → 0</text>
+  <rect x="748" y="247" width="71" height="11" rx="3" fill="#a78bfa" />
+  <text x="824" y="256" class="mono pill-ok" style="fill:#a78bfa;">0.3181 (Rich.)</text>
+
+  <text x="658" y="274" class="sans muted">Adiabatic L=6 M=1: 0.768 → 0.278 (Rich. 0.2364)</text>
+
+  <!-- Bottom Row: Lakatosian Falsification Firewall -->
+  <rect x="24" y="296" width="912" height="88" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1" />
+  <rect x="24" y="296" width="5" height="88" rx="2" fill="#f87171" />
+  <text x="42" y="315" class="sans eyebrow" style="fill:#f87171;">LAKATOSIAN FALSIFICATION FIREWALL — EXPLICITLY KILLED OR REDUCED TO PRIOR ART</text>
+
+  <text x="42" y="336" class="sans kill-head">1. Cosmological 2^-d</text>
+  <text x="42" y="352" class="mono pill-bad">KILLED (P2-1C)</text>
+  <text x="42" y="368" class="sans muted">10^120× exponent overshoot;</text>
+  <text x="42" y="379" class="sans muted">Weinberg (1989) circularity</text>
+
+  <line x1="258" y1="325" x2="258" y2="378" stroke="#334155" stroke-width="1" />
+  <text x="272" y="336" class="sans kill-head">2. 1/√p Quantum Ratchet</text>
+  <text x="272" y="352" class="mono pill-bad">KILLED (W1A/P3-1C/P4-2)</text>
+  <text x="272" y="368" class="sans muted">Unitality + PBC gap Δ_FS ≥ 0.265</text>
+  <text x="272" y="379" class="sans muted">kills 1/√p even at m/g = 0</text>
+
+  <line x1="486" y1="325" x2="486" y2="378" stroke="#334155" stroke-width="1" />
+  <text x="500" y="336" class="sans kill-head">3. Feedback &gt; d ln 2</text>
+  <text x="500" y="352" class="mono pill-info">REDUCES (P2-1B)</text>
+  <text x="500" y="368" class="sans muted">Saturates Sagawa–Ueda / Strasberg</text>
+  <text x="500" y="379" class="sans muted">exactly: I_QC / (d ln 2) = 1.000</text>
+
+  <line x1="714" y1="325" x2="714" y2="378" stroke="#334155" stroke-width="1" />
+  <text x="728" y="336" class="sans kill-head">4. 4D SU(2)_L &amp; N=8 Scars</text>
+  <text x="728" y="352" class="mono pill-bad">KILLED (W2B/P2-2B)</text>
+  <text x="728" y="368" class="sans muted">EW parity kill; N=8 revivals are</text>
+  <text x="728" y="379" class="sans muted">finite-size Poincaré recurrence</text>
+</svg>
